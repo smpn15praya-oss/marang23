@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: transparent;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  /* Wadah Utama Running Text */
+  .marquee-container {
+    width: 100%;
+    background-color: #1e3a8a; /* Warna latar biru tua (bisa diganti sesuai tema sekolah) */
+    color: #ffffff;            /* Warna teks putih */
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    border-radius: 8px;        /* Sudut melengkung halus */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Area Teks Berjalan */
+  .marquee-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: jalanTerus 22s linear infinite; /* Ubah 22s untuk mengatur kecepatan */
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  /* Berhenti sejenak saat diarahkan kursor */
+  .marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+  }
+
+  /* Badge Label Pengumuman */
+  .badge {
+    background-color: #f59e0b;
+    color: #111827;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-right: 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+
+  /* Keyframes Animasi Halus */
+  @keyframes jalanTerus {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Penyesuaian untuk Layar HP */
+  @media (max-width: 600px) {
+    .marquee-content {
+      font-size: 14px;
+      animation-duration: 18s;
+    }
+    .badge {
+      font-size: 11px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="marquee-container">
+    <div class="marquee-content">
+      <span class="badge">Info E-Rapor</span>
+      Selamat datang di Portal E-Rapor. Batas akhir penginputan nilai oleh Bapak/Ibu Guru adalah tanggal 15 Desember 2026 pukul 23.59 WIB. Pastikan seluruh deskripsi capaian kompetensi sudah terisi sebelum melakukan cetak rapor.
+    </div>
+  </div>
+
+</body>
+</html>
