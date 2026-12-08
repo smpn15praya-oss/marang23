@@ -188,15 +188,15 @@
 
     /* Mode percepatan saat halaman / frame terbuka cepat */
     .loader-overlay.loader-cepat {
-      transition: opacity 0.2s ease, visibility 0.2s ease;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
     }
 
     .loader-overlay.loader-cepat .cincin-loading {
-      animation-duration: 0.55s;
+      animation-duration: 0.4s;
     }
 
     .loader-overlay.loader-cepat .logo-pecah {
-      animation-duration: 0.42s !important;
+      animation-duration: 0.28s !important;
       animation-delay: 0s !important;
       animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
@@ -416,7 +416,7 @@
     var frameSudahSelesai = false;
     var timerBatasLoader = null;
     var waktuMulaiPantau = Date.now();
-    var batasCepatMs = 800;
+    var batasCepatMs = 1200;
 
     function cekPerangkatHP() {
       return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 768;
