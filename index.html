@@ -18,7 +18,7 @@
       overflow: hidden;
     }
 
-    /* Wadah Utama Setinggi 1 Layar Penuh */
+    /* Wadah Utama Pas 1 Tinggi Layar */
     .wrapper-utama {
       display: flex;
       flex-direction: column;
@@ -30,25 +30,26 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    /* Bagian Running Text (Tinggi menyesuaikan isi teks) */
+    /* Running Text Lebih Ringkas agar Ruang Canva Lebih Lega */
     .marquee-container {
       flex-shrink: 0;
       width: 100%;
       background-color: #1e3a8a;
       color: #ffffff;
-      padding: 12px 0;
+      padding: 7px 0;
       overflow: hidden;
       white-space: nowrap;
       position: relative;
+      z-index: 2;
     }
 
     .marquee-content {
       display: inline-block;
       padding-left: 100%;
       animation: jalanTerus 22s linear infinite;
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
     .marquee-container:hover .marquee-content {
@@ -59,34 +60,30 @@
       background-color: #f59e0b;
       color: #111827;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 6px;
       border-radius: 4px;
-      margin-right: 10px;
-      font-size: 13px;
+      margin-right: 8px;
+      font-size: 11px;
       text-transform: uppercase;
     }
 
-    /* Wadah Embed Canva Mengisi Sisa Tinggi Layar */
-    .canva-container {
+    /* Area Canva Muat Dalam Sisa Tinggi Layar */
+    .canva-stage {
       position: relative;
       flex: 1 1 auto;
       width: 100%;
       min-height: 0;
-      margin: 0;
-      padding: 0;
       overflow: hidden;
-      will-change: transform;
+      background-color: #ffffff;
     }
 
-    .canva-container iframe {
+    .canva-stage iframe {
       position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      top: 0;
-      left: 0;
       border: none;
-      padding: 0;
-      margin: 0;
+      display: block;
     }
 
     @keyframes jalanTerus {
@@ -95,12 +92,15 @@
     }
 
     @media (max-width: 600px) {
+      .marquee-container {
+        padding: 6px 0;
+      }
       .marquee-content {
-        font-size: 14px;
+        font-size: 12px;
         animation-duration: 24s;
       }
       .badge {
-        font-size: 11px;
+        font-size: 10px;
       }
     }
   </style>
@@ -116,8 +116,13 @@
     </div>
 
     <!-- Bagian Embed Canva -->
-    <div class="canva-container">
-      <iframe loading="lazy" src="https://www.canva.com/design/DAHdEWXRIgU/8kBqySBkpjNxVNIGsX7NGQ/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+    <div class="canva-stage">
+      <iframe
+        loading="lazy"
+        src="https://www.canva.com/design/DAHdEWXRIgU/8kBqySBkpjNxVNIGsX7NGQ/view?embed"
+        allowfullscreen="allowfullscreen"
+        allow="fullscreen">
+      </iframe>
     </div>
   </div>
 
