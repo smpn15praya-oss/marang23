@@ -10,6 +10,11 @@
   <link rel="shortcut icon" type="image/x-icon" href="icon.ico">
   <title>Erapor SMP Negeri 15 Palangka Raya</title>
   <style>
+    :root {
+      --latar-halaman: linear-gradient(180deg, #eff6ff 0%, #ffffff 55%, #f0f9ff 100%);
+      --skala-embed: 1.22;
+    }
+
     *,
     *::before,
     *::after {
@@ -22,7 +27,7 @@
     body {
       width: 100%;
       height: 100%;
-      background-color: #ffffff;
+      background: var(--latar-halaman);
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
     }
@@ -79,7 +84,7 @@
       width: 100%;
       min-height: 0;
       overflow: hidden;
-      background-color: #ffffff;
+      background: var(--latar-halaman);
     }
 
     .canva-stage iframe {
@@ -89,7 +94,9 @@
       height: 100%;
       border: 0;
       display: block;
-      background-color: #ffffff;
+      background: transparent;
+      transform-origin: center center;
+      transform: scale(var(--skala-embed));
     }
 
     @keyframes jalanTerus {
@@ -102,6 +109,10 @@
     }
 
     @media (max-width: 600px) {
+      :root {
+        --skala-embed: 1.38;
+      }
+
       .marquee-container {
         padding: 6px 0;
       }
