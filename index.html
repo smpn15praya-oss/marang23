@@ -10,22 +10,29 @@
       padding: 0;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
       background-color: transparent;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
     }
 
-    /* Wadah Pembungkus Utama agar Running Text & Embed Menyatu */
+    /* Wadah Utama Setinggi 1 Layar Penuh */
     .wrapper-utama {
+      display: flex;
+      flex-direction: column;
       width: 100%;
+      height: 100vh;
+      height: 100dvh;
       border-radius: 8px;
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    /* Wadah Running Text */
+    /* Bagian Running Text (Tinggi menyesuaikan isi teks) */
     .marquee-container {
+      flex-shrink: 0;
       width: 100%;
       background-color: #1e3a8a;
       color: #ffffff;
@@ -33,10 +40,8 @@
       overflow: hidden;
       white-space: nowrap;
       position: relative;
-      display: block;
     }
 
-    /* Area Teks Berjalan */
     .marquee-content {
       display: inline-block;
       padding-left: 100%;
@@ -46,12 +51,10 @@
       letter-spacing: 0.3px;
     }
 
-    /* Berhenti sejenak saat diarahkan kursor */
     .marquee-container:hover .marquee-content {
       animation-play-state: paused;
     }
 
-    /* Badge Label Pengumuman */
     .badge {
       background-color: #f59e0b;
       color: #111827;
@@ -63,22 +66,22 @@
       text-transform: uppercase;
     }
 
-    /* Wadah Embed Canva Tanpa Jarak */
+    /* Wadah Embed Canva Mengisi Sisa Tinggi Layar */
     .canva-container {
       position: relative;
+      flex: 1 1 auto;
       width: 100%;
-      height: 0;
-      padding-top: 56.2225%;
-      padding-bottom: 0;
+      min-height: 0;
       margin: 0;
+      padding: 0;
       overflow: hidden;
       will-change: transform;
     }
 
     .canva-container iframe {
       position: absolute;
-      width: 85%;
-      height: 85%;
+      width: 100%;
+      height: 100%;
       top: 0;
       left: 0;
       border: none;
@@ -86,13 +89,11 @@
       margin: 0;
     }
 
-    /* Keyframes Animasi Halus */
     @keyframes jalanTerus {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-100%); }
     }
 
-    /* Penyesuaian untuk Layar HP */
     @media (max-width: 600px) {
       .marquee-content {
         font-size: 14px;
@@ -115,7 +116,7 @@
     </div>
 
     <!-- Bagian Embed Canva -->
-    <div class="canva-container" style="margin-top:0!important;">
+    <div class="canva-container">
       <iframe loading="lazy" src="https://www.canva.com/design/DAHdEWXRIgU/8kBqySBkpjNxVNIGsX7NGQ/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
     </div>
   </div>
