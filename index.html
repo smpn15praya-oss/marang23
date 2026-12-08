@@ -106,7 +106,7 @@
       transform: scale(var(--skala-embed));
     }
 
-    /* Loader logo pecah menyatu + cincin berputar */
+    /* Loader logo pecah dari radius luar + cincin berputar */
     .loader-overlay {
       position: fixed;
       inset: 0;
@@ -116,6 +116,7 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
+      overflow: hidden;
       z-index: 9990;
       transition: opacity 0.4s ease, visibility 0.4s ease;
     }
@@ -128,11 +129,12 @@
 
     .loader-ring-wrap {
       position: relative;
-      width: 112px;
-      height: 112px;
+      width: 116px;
+      height: 116px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: visible;
     }
 
     .cincin-loading {
@@ -143,16 +145,17 @@
       border-top-color: #1e3a8a;
       border-right-color: #2563eb;
       animation: putarCincin 1s linear infinite;
+      pointer-events: none;
     }
 
     .logo-wadah {
       position: relative;
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      overflow: hidden;
-      background-color: #ffffff;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
     }
 
     .logo-pecah {
@@ -160,17 +163,17 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .logo-pecah-kiri {
       clip-path: inset(0 50% 0 0);
-      animation: pecahMenyatuKiri 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: pecahMenyatuKiri 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .logo-pecah-kanan {
       clip-path: inset(0 0 0 50%);
-      animation: pecahMenyatuKanan 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: pecahMenyatuKanan 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .teks-loader {
@@ -239,7 +242,7 @@
 
     @keyframes pecahMenyatuKiri {
       0% {
-        transform: translate(-34px, -16px) rotate(-18deg) scale(0.88);
+        transform: translate(-82px, -38px) rotate(-22deg) scale(0.92);
         opacity: 0;
       }
       100% {
@@ -250,7 +253,7 @@
 
     @keyframes pecahMenyatuKanan {
       0% {
-        transform: translate(34px, 16px) rotate(18deg) scale(0.88);
+        transform: translate(82px, 38px) rotate(22deg) scale(0.92);
         opacity: 0;
       }
       100% {
@@ -299,8 +302,8 @@
     <div class="loader-ring-wrap">
       <div class="cincin-loading"></div>
       <div class="logo-wadah">
-        <img src="LOGO-big.png" alt="Logo Erapor" class="logo-pecah logo-pecah-kiri">
-        <img src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah logo-pecah-kanan">
+        <img id="logo-kiri" src="LOGO-big.png" alt="Logo Erapor" class="logo-pecah logo-pecah-kiri">
+        <img id="logo-kanan" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah logo-pecah-kanan">
       </div>
     </div>
     <div id="teks-loader" class="teks-loader">Memuat tampilan Erapor...</div>
@@ -336,6 +339,7 @@
 
   <script>
     var baseEmbedSrc = 'https://www.canva.com/design/DAHdEWXRIgU/8kBqySBkpjNxVNIGsX7NGQ/view?embed';
+    var namaFileLogo = 'LOGO-big.png';
     var frameSudahSelesai = false;
     var timerBatasLoader = null;
 
@@ -384,12 +388,34 @@
       if (timerBatasLoader) {
         clearTimeout(timerBatasLoader);
       }
-      /* Cadangan agar loader tetap tertutup jika event load iframe tertahan */
       timerBatasLoader = setTimeout(sembunyikanLoader, 12000);
     }
 
     function buatTokenSegar() {
       return Date.now() + '-' + Math.random().toString(36).slice(2);
+    }
+
+    function muatLogoSegar() {
+      var token = buatTokenSegar();
+      var kiri = document.getElementById('logo-kiri');
+      var kanan = document.getElementById('logo-kanan');
+      var fallbackSudahDicoba = false;
+
+      function tanganiErrorLogo() {
+        if (fallbackSudahDicoba) return;
+        fallbackSudahDicoba = true;
+        if (kiri) kiri.src = 'icon.ico?v=' + token;
+        if (kanan) kanan.src = 'icon.ico?v=' + token;
+      }
+
+      if (kiri) {
+        kiri.onerror = tanganiErrorLogo;
+        kiri.src = namaFileLogo + '?v=' + token;
+      }
+      if (kanan) {
+        kanan.onerror = tanganiErrorLogo;
+        kanan.src = namaFileLogo + '?v=' + token;
+      }
     }
 
     function muatTeksTerbaru() {
@@ -428,6 +454,7 @@
 
     function sinkronkanDataBaru() {
       terapkanViewportDesktopDiHP();
+      muatLogoSegar();
       muatTeksTerbaru();
       muatFrameTerbaru();
     }
