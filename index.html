@@ -12,7 +12,7 @@
   <style>
     :root {
       --latar-halaman: linear-gradient(180deg, #eff6ff 0%, #ffffff 55%, #f0f9ff 100%);
-      --skala-embed: 1.22;
+      --skala-embed: 1;
     }
 
     *,
@@ -57,7 +57,7 @@
       overflow: hidden;
       white-space: nowrap;
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
 
     .marquee-content {
@@ -91,6 +91,7 @@
       min-height: 0;
       overflow: hidden;
       background: var(--latar-halaman);
+      z-index: 1;
     }
 
     .canva-stage iframe {
@@ -101,7 +102,7 @@
       border: 0;
       display: block;
       background: transparent;
-      transform-origin: center center;
+      transform-origin: top center;
       transform: scale(var(--skala-embed));
     }
 
