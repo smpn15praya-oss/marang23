@@ -106,7 +106,7 @@
       transform: scale(var(--skala-embed));
     }
 
-    /* Loader logo 4 pecahan dari radius luar + cincin berputar */
+    /* Loader logo 14 pecahan dari radius jauh + cincin berputar */
     .loader-overlay {
       position: fixed;
       inset: 0;
@@ -129,8 +129,8 @@
 
     .loader-ring-wrap {
       position: relative;
-      width: 132px;
-      height: 132px;
+      width: 144px;
+      height: 144px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -150,8 +150,8 @@
 
     .logo-wadah {
       position: relative;
-      width: 62px;
-      height: 62px;
+      width: 70px;
+      height: 70px;
       padding: 4px;
       display: flex;
       align-items: center;
@@ -165,27 +165,26 @@
       width: calc(100% - 8px);
       height: calc(100% - 8px);
       object-fit: contain;
+      opacity: 0;
     }
 
-    .logo-pecah-kiri-atas {
-      clip-path: inset(0 50% 50% 0);
-      animation: pecahMenyatuKiriAtas 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    /* Baris atas (7 pecahan) */
+    .pecah-01 { clip-path: inset(0% 85.7143% 50% 0%); animation: menyatu-01 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.02s forwards; }
+    .pecah-02 { clip-path: inset(0% 71.4286% 50% 14.2857%); animation: menyatu-02 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards; }
+    .pecah-03 { clip-path: inset(0% 57.1429% 50% 28.5714%); animation: menyatu-03 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.10s forwards; }
+    .pecah-04 { clip-path: inset(0% 42.8571% 50% 42.8571%); animation: menyatu-04 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards; }
+    .pecah-05 { clip-path: inset(0% 28.5714% 50% 57.1429%); animation: menyatu-05 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards; }
+    .pecah-06 { clip-path: inset(0% 14.2857% 50% 71.4286%); animation: menyatu-06 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards; }
+    .pecah-07 { clip-path: inset(0% 0% 50% 85.7143%); animation: menyatu-07 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.26s forwards; }
 
-    .logo-pecah-kanan-atas {
-      clip-path: inset(0 0 50% 50%);
-      animation: pecahMenyatuKananAtas 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .logo-pecah-kiri-bawah {
-      clip-path: inset(50% 50% 0 0);
-      animation: pecahMenyatuKiriBawah 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .logo-pecah-kanan-bawah {
-      clip-path: inset(50% 0 0 50%);
-      animation: pecahMenyatuKananBawah 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    /* Baris bawah (7 pecahan) */
+    .pecah-08 { clip-path: inset(50% 85.7143% 0% 0%); animation: menyatu-08 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards; }
+    .pecah-09 { clip-path: inset(50% 71.4286% 0% 14.2857%); animation: menyatu-09 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards; }
+    .pecah-10 { clip-path: inset(50% 57.1429% 0% 28.5714%); animation: menyatu-10 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards; }
+    .pecah-11 { clip-path: inset(50% 42.8571% 0% 42.8571%); animation: menyatu-11 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards; }
+    .pecah-12 { clip-path: inset(50% 28.5714% 0% 57.1429%); animation: menyatu-12 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.20s forwards; }
+    .pecah-13 { clip-path: inset(50% 14.2857% 0% 71.4286%); animation: menyatu-13 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards; }
+    .pecah-14 { clip-path: inset(50% 0% 0% 85.7143%); animation: menyatu-14 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards; }
 
     .teks-loader {
       font-size: 13px;
@@ -251,48 +250,62 @@
       background-color: #1d4ed8;
     }
 
-    @keyframes pecahMenyatuKiriAtas {
-      0% {
-        transform: translate(-112px, -62px) rotate(-26deg) scale(0.9);
-        opacity: 0;
-      }
-      100% {
-        transform: translate(0, 0) rotate(0deg) scale(1);
-        opacity: 1;
-      }
+    @keyframes menyatu-01 {
+      0% { transform: translate(-220px, -140px) rotate(-35deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-02 {
+      0% { transform: translate(-155px, -195px) rotate(-28deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-03 {
+      0% { transform: translate(-80px, -225px) rotate(-20deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-04 {
+      0% { transform: translate(0px, -235px) rotate(12deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-05 {
+      0% { transform: translate(80px, -225px) rotate(20deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-06 {
+      0% { transform: translate(155px, -195px) rotate(28deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-07 {
+      0% { transform: translate(220px, -140px) rotate(35deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
     }
 
-    @keyframes pecahMenyatuKananAtas {
-      0% {
-        transform: translate(112px, -62px) rotate(26deg) scale(0.9);
-        opacity: 0;
-      }
-      100% {
-        transform: translate(0, 0) rotate(0deg) scale(1);
-        opacity: 1;
-      }
+    @keyframes menyatu-08 {
+      0% { transform: translate(-220px, 140px) rotate(35deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
     }
-
-    @keyframes pecahMenyatuKiriBawah {
-      0% {
-        transform: translate(-112px, 62px) rotate(26deg) scale(0.9);
-        opacity: 0;
-      }
-      100% {
-        transform: translate(0, 0) rotate(0deg) scale(1);
-        opacity: 1;
-      }
+    @keyframes menyatu-09 {
+      0% { transform: translate(-155px, 195px) rotate(28deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
     }
-
-    @keyframes pecahMenyatuKananBawah {
-      0% {
-        transform: translate(112px, 62px) rotate(-26deg) scale(0.9);
-        opacity: 0;
-      }
-      100% {
-        transform: translate(0, 0) rotate(0deg) scale(1);
-        opacity: 1;
-      }
+    @keyframes menyatu-10 {
+      0% { transform: translate(-80px, 225px) rotate(20deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-11 {
+      0% { transform: translate(0px, 235px) rotate(-12deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-12 {
+      0% { transform: translate(80px, 225px) rotate(-20deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-13 {
+      0% { transform: translate(155px, 195px) rotate(-28deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes menyatu-14 {
+      0% { transform: translate(220px, 140px) rotate(-35deg) scale(0.92); opacity: 0; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
     }
 
     @keyframes putarCincin {
@@ -335,10 +348,20 @@
     <div class="loader-ring-wrap">
       <div class="cincin-loading"></div>
       <div class="logo-wadah">
-        <img id="logo-kiri-atas" src="LOGO-big.png" alt="Logo Erapor" class="logo-pecah logo-pecah-kiri-atas">
-        <img id="logo-kanan-atas" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah logo-pecah-kanan-atas">
-        <img id="logo-kiri-bawah" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah logo-pecah-kiri-bawah">
-        <img id="logo-kanan-bawah" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah logo-pecah-kanan-bawah">
+        <img id="pecahan-01" src="LOGO-big.png" alt="Logo Erapor" class="logo-pecah pecah-01">
+        <img id="pecahan-02" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-02">
+        <img id="pecahan-03" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-03">
+        <img id="pecahan-04" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-04">
+        <img id="pecahan-05" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-05">
+        <img id="pecahan-06" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-06">
+        <img id="pecahan-07" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-07">
+        <img id="pecahan-08" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-08">
+        <img id="pecahan-09" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-09">
+        <img id="pecahan-10" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-10">
+        <img id="pecahan-11" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-11">
+        <img id="pecahan-12" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-12">
+        <img id="pecahan-13" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-13">
+        <img id="pecahan-14" src="LOGO-big.png" alt="" aria-hidden="true" class="logo-pecah pecah-14">
       </div>
     </div>
     <div id="teks-loader" class="teks-loader">Memuat Halaman Awal...</div>
@@ -432,7 +455,10 @@
 
     function muatLogoSegar() {
       var token = buatTokenSegar();
-      var daftarIdLogo = ['logo-kiri-atas', 'logo-kanan-atas', 'logo-kiri-bawah', 'logo-kanan-bawah'];
+      var daftarIdLogo = [];
+      for (var i = 1; i <= 14; i++) {
+        daftarIdLogo.push('pecahan-' + (i < 10 ? '0' + i : '' + i));
+      }
       var fallbackSudahDicoba = false;
 
       function tanganiErrorLogo() {
