@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta id="meta-viewport" name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -30,6 +30,12 @@
       background: var(--latar-halaman);
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
+    }
+
+    html.mode-desktop-hp,
+    html.mode-desktop-hp body,
+    html.mode-desktop-hp .wrapper-utama {
+      min-width: 1280px;
     }
 
     .wrapper-utama {
@@ -109,10 +115,6 @@
     }
 
     @media (max-width: 600px) {
-      :root {
-        --skala-embed: 1.38;
-      }
-
       .marquee-container {
         padding: 6px 0;
       }
@@ -150,6 +152,17 @@
 
   <script>
     var baseEmbedSrc = 'https://www.canva.com/design/DAHdEWXRIgU/8kBqySBkpjNxVNIGsX7NGQ/view?embed';
+
+    function terapkanViewportDesktopDiHP() {
+      var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 768;
+      var metaVp = document.getElementById('meta-viewport');
+      if (!isMobile || !metaVp) return;
+
+      var lebarDesktop = 1280;
+      var skalaAwal = Math.min(1, Number((window.screen.width / lebarDesktop).toFixed(2)) || 0.35);
+      metaVp.setAttribute('content', 'width=' + lebarDesktop + ', initial-scale=' + skalaAwal);
+      document.documentElement.classList.add('mode-desktop-hp');
+    }
 
     function buatTokenSegar() {
       return Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -189,10 +202,12 @@
     }
 
     function sinkronkanDataBaru() {
+      terapkanViewportDesktopDiHP();
       muatTeksTerbaru();
       muatFrameTerbaru();
     }
 
+    terapkanViewportDesktopDiHP();
     document.addEventListener('DOMContentLoaded', sinkronkanDataBaru);
     window.addEventListener('pageshow', function(event) {
       if (event.persisted) {
