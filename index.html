@@ -18,7 +18,6 @@
       overflow: hidden;
     }
 
-    /* Wadah Utama Pas 1 Tinggi Layar */
     .wrapper-utama {
       display: flex;
       flex-direction: column;
@@ -30,7 +29,6 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    /* Running Text Lebih Ringkas agar Ruang Canva Lebih Lega */
     .marquee-container {
       flex-shrink: 0;
       width: 100%;
@@ -67,7 +65,7 @@
       text-transform: uppercase;
     }
 
-    /* Area Canva Muat Dalam Sisa Tinggi Layar */
+    /* Wadah pemotong kontrol bawah Canva */
     .canva-stage {
       position: relative;
       flex: 1 1 auto;
@@ -80,8 +78,8 @@
     .canva-stage iframe {
       position: absolute;
       inset: 0;
-      width: 60%;
-      height: 60%;
+      width: 100%;
+      height: calc(100% + 44px); /* Mendorong bar bawah keluar area .canva-stage */
       border: none;
       display: block;
     }
@@ -108,14 +106,12 @@
 <body>
 
   <div class="wrapper-utama">
-    <!-- Bagian Running Text -->
     <div class="marquee-container">
       <div class="marquee-content">
         <span class="badge">Info E-Rapor</span> Selamat datang di Portal E-Rapor. Batas akhir penginputan nilai oleh Bapak/Ibu Guru adalah tanggal 15 Desember 2026 pukul 23.59 WIB. Pastikan seluruh deskripsi capaian kompetensi sudah terisi sebelum melakukan cetak rapor.
       </div>
     </div>
 
-    <!-- Bagian Embed Canva -->
     <div class="canva-stage">
       <iframe
         loading="lazy"
