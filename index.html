@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="./icon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="./icon.ico">
   <style>
     * {
       box-sizing: border-box;
@@ -107,7 +109,8 @@
   <div class="wrapper-utama">
     <div class="marquee-container">
       <div class="marquee-content">
-        <span class="badge">Info E-Rapor</span> Selamat datang di Portal E-Rapor. Batas akhir penginputan nilai oleh Bapak/Ibu Guru adalah tanggal 15 Desember 2026 pukul 23.59 WIB. Pastikan seluruh deskripsi capaian kompetensi sudah terisi sebelum melakukan cetak rapor.
+        <span class="badge">Info E-Rapor</span>
+        <span id="teks-berjalan">Selamat datang di Portal E-Rapor. Batas akhir penginputan nilai oleh Bapak/Ibu Guru adalah tanggal 15 Desember 2026 pukul 23.59 WIB. Pastikan seluruh deskripsi capaian kompetensi sudah terisi sebelum melakukan cetak rapor.</span>
       </div>
     </div>
 
@@ -120,6 +123,25 @@
       </iframe>
     </div>
   </div>
+
+  <script>
+    fetch('./teks.txt?v=' + Date.now())
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error('Gagal memuat teks.txt');
+        }
+        return response.text();
+      })
+      .then(function(data) {
+        var bersih = data.trim();
+        if (bersih.length > 0) {
+          document.getElementById('teks-berjalan').textContent = bersih;
+        }
+      })
+      .catch(function(err) {
+        console.warn('Menggunakan teks bawaan:', err);
+      });
+  </script>
 
 </body>
 </html>
