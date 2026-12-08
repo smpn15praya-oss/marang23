@@ -118,7 +118,7 @@
       gap: 14px;
       overflow: hidden;
       z-index: 9990;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     .loader-overlay.selesai {
@@ -168,7 +168,7 @@
       opacity: 0;
     }
 
-    /* Baris atas (7 pecahan) - animasi menyatu diperlambat */
+    /* Baris atas (7 pecahan) */
     .pecah-01 { clip-path: inset(0% 85.7143% 50% 0%); animation: menyatu-01 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
     .pecah-02 { clip-path: inset(0% 71.4286% 50% 14.2857%); animation: menyatu-02 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.13s forwards; }
     .pecah-03 { clip-path: inset(0% 57.1429% 50% 28.5714%); animation: menyatu-03 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.21s forwards; }
@@ -177,7 +177,7 @@
     .pecah-06 { clip-path: inset(0% 14.2857% 50% 71.4286%); animation: menyatu-06 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards; }
     .pecah-07 { clip-path: inset(0% 0% 50% 85.7143%); animation: menyatu-07 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.53s forwards; }
 
-    /* Baris bawah (7 pecahan) - animasi menyatu diperlambat */
+    /* Baris bawah (7 pecahan) */
     .pecah-08 { clip-path: inset(50% 85.7143% 0% 0%); animation: menyatu-08 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.09s forwards; }
     .pecah-09 { clip-path: inset(50% 71.4286% 0% 14.2857%); animation: menyatu-09 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.17s forwards; }
     .pecah-10 { clip-path: inset(50% 57.1429% 0% 28.5714%); animation: menyatu-10 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
@@ -185,6 +185,21 @@
     .pecah-12 { clip-path: inset(50% 28.5714% 0% 57.1429%); animation: menyatu-12 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.41s forwards; }
     .pecah-13 { clip-path: inset(50% 14.2857% 0% 71.4286%); animation: menyatu-13 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.49s forwards; }
     .pecah-14 { clip-path: inset(50% 0% 0% 85.7143%); animation: menyatu-14 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.57s forwards; }
+
+    /* Mode percepatan saat halaman / frame terbuka cepat */
+    .loader-overlay.loader-cepat {
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .loader-overlay.loader-cepat .cincin-loading {
+      animation-duration: 0.55s;
+    }
+
+    .loader-overlay.loader-cepat .logo-pecah {
+      animation-duration: 0.42s !important;
+      animation-delay: 0s !important;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
 
     .teks-loader {
       font-size: 13px;
@@ -400,6 +415,8 @@
     var namaFileLogo = 'LOGO-big.png';
     var frameSudahSelesai = false;
     var timerBatasLoader = null;
+    var waktuMulaiPantau = Date.now();
+    var batasCepatMs = 800;
 
     function cekPerangkatHP() {
       return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 768;
@@ -430,7 +447,13 @@
       if (timerBatasLoader) {
         clearTimeout(timerBatasLoader);
       }
+
       var loader = document.getElementById('loader-halaman');
+      var durasiTerlewati = Date.now() - waktuMulaiPantau;
+      if (loader && durasiTerlewati <= batasCepatMs) {
+        loader.classList.add('loader-cepat');
+      }
+
       if (loader) {
         loader.classList.add('selesai');
       }
@@ -439,9 +462,11 @@
 
     function mulaiPantauFrame() {
       frameSudahSelesai = false;
+      waktuMulaiPantau = Date.now();
       var loader = document.getElementById('loader-halaman');
       if (loader) {
         loader.classList.remove('selesai');
+        loader.classList.remove('loader-cepat');
       }
       if (timerBatasLoader) {
         clearTimeout(timerBatasLoader);
