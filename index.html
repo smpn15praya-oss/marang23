@@ -106,6 +106,80 @@
       transform: scale(var(--skala-embed));
     }
 
+    /* Loader logo pecah menyatu + cincin berputar */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--latar-halaman);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 9990;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .loader-overlay.selesai {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cincin-loading {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid rgba(30, 58, 138, 0.16);
+      border-top-color: #1e3a8a;
+      border-right-color: #2563eb;
+      animation: putarCincin 1s linear infinite;
+    }
+
+    .logo-wadah {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    }
+
+    .logo-pecah {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-pecah-kiri {
+      clip-path: inset(0 50% 0 0);
+      animation: pecahMenyatuKiri 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .logo-pecah-kanan {
+      clip-path: inset(0 0 0 50%);
+      animation: pecahMenyatuKanan 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .teks-loader {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e3a8a;
+      letter-spacing: 0.2px;
+    }
+
     /* Popup sederhana saat dibuka dari HP */
     .popup-hp-overlay {
       display: none;
@@ -163,6 +237,37 @@
       background-color: #1d4ed8;
     }
 
+    @keyframes pecahMenyatuKiri {
+      0% {
+        transform: translate(-34px, -16px) rotate(-18deg) scale(0.88);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pecahMenyatuKanan {
+      0% {
+        transform: translate(34px, 16px) rotate(18deg) scale(0.88);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes putarCincin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
     @keyframes jalanTerus {
       0% {
         transform: translateX(0%);
@@ -189,6 +294,17 @@
   </style>
 </head>
 <body>
+
+  <div id="loader-halaman" class="loader-overlay" aria-live="polite">
+    <div class="loader-ring-wrap">
+      <div class="cincin-loading"></div>
+      <div class="logo-wadah">
+        <img src="logo.jpg" alt="Logo Erapor" class="logo-pecah logo-pecah-kiri">
+        <img src="logo.jpg" alt="" aria-hidden="true" class="logo-pecah logo-pecah-kanan">
+      </div>
+    </div>
+    <div id="teks-loader" class="teks-loader">Memuat tampilan Erapor...</div>
+  </div>
 
   <div class="wrapper-utama">
     <div class="canva-stage">
@@ -220,6 +336,8 @@
 
   <script>
     var baseEmbedSrc = 'https://www.canva.com/design/DAHdEWXRIgU/8kBqySBkpjNxVNIGsX7NGQ/view?embed';
+    var frameSudahSelesai = false;
+    var timerBatasLoader = null;
 
     function cekPerangkatHP() {
       return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 768;
@@ -242,6 +360,32 @@
       if (popup) {
         popup.classList.add('tampil');
       }
+    }
+
+    function sembunyikanLoader() {
+      if (frameSudahSelesai) return;
+      frameSudahSelesai = true;
+      if (timerBatasLoader) {
+        clearTimeout(timerBatasLoader);
+      }
+      var loader = document.getElementById('loader-halaman');
+      if (loader) {
+        loader.classList.add('selesai');
+      }
+      tampilkanPopupHP();
+    }
+
+    function mulaiPantauFrame() {
+      frameSudahSelesai = false;
+      var loader = document.getElementById('loader-halaman');
+      if (loader) {
+        loader.classList.remove('selesai');
+      }
+      if (timerBatasLoader) {
+        clearTimeout(timerBatasLoader);
+      }
+      /* Cadangan agar loader tetap tertutup jika event load iframe tertahan */
+      timerBatasLoader = setTimeout(sembunyikanLoader, 12000);
     }
 
     function buatTokenSegar() {
@@ -277,6 +421,7 @@
     function muatFrameTerbaru() {
       var frame = document.getElementById('frame-embed');
       if (!frame) return;
+      mulaiPantauFrame();
       var pemisah = baseEmbedSrc.indexOf('?') === -1 ? '?' : '&';
       frame.src = baseEmbedSrc + pemisah + 'nocache=' + encodeURIComponent(buatTokenSegar());
     }
@@ -285,6 +430,11 @@
       terapkanViewportDesktopDiHP();
       muatTeksTerbaru();
       muatFrameTerbaru();
+    }
+
+    var frameEl = document.getElementById('frame-embed');
+    if (frameEl) {
+      frameEl.addEventListener('load', sembunyikanLoader);
     }
 
     var tombolTutup = document.getElementById('tutup-popup-hp');
@@ -298,14 +448,10 @@
     }
 
     terapkanViewportDesktopDiHP();
-    document.addEventListener('DOMContentLoaded', function() {
-      sinkronkanDataBaru();
-      tampilkanPopupHP();
-    });
+    document.addEventListener('DOMContentLoaded', sinkronkanDataBaru);
     window.addEventListener('pageshow', function(event) {
       if (event.persisted) {
         sinkronkanDataBaru();
-        tampilkanPopupHP();
       }
     });
   </script>
