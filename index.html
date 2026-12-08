@@ -3,103 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="icon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="icon.ico">
+  <title>Erapor SMP Negeri 15 Palangka Raya</title>
   <style>
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html,
     body {
-      background-color: transparent;
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
     }
 
-    /* Wadah Pembungkus Utama agar Running Text & Embed Menyatu */
     .wrapper-utama {
+      display: flex;
+      flex-direction: column;
       width: 100%;
-      border-radius: 8px;
+      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    /* Wadah Running Text */
     .marquee-container {
+      flex: 0 0 auto;
       width: 100%;
       background-color: #1e3a8a;
       color: #ffffff;
-      padding: 12px 0;
+      padding: 7px 0;
+      border-bottom: 1px solid #cbd5e1;
       overflow: hidden;
       white-space: nowrap;
       position: relative;
-      display: block;
+      z-index: 2;
     }
 
-    /* Area Teks Berjalan */
     .marquee-content {
       display: inline-block;
       padding-left: 100%;
       animation: jalanTerus 22s linear infinite;
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
-    /* Berhenti sejenak saat diarahkan kursor */
     .marquee-container:hover .marquee-content {
       animation-play-state: paused;
     }
 
-    /* Badge Label Pengumuman */
     .badge {
-      background-color: #f59e0b;
-      color: #111827;
+      background-color: #ffffff;
+      color: #1e3a8a;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 6px;
       border-radius: 4px;
-      margin-right: 10px;
-      font-size: 13px;
+      margin-right: 8px;
+      font-size: 11px;
       text-transform: uppercase;
     }
 
-    /* Wadah Embed Canva Tanpa Jarak */
-    .canva-container {
+    .canva-stage {
       position: relative;
+      flex: 1 1 auto;
       width: 100%;
-      height: 0;
-      padding-top: 56.2225%;
-      padding-bottom: 0;
-      margin: 0;
+      min-height: 0;
       overflow: hidden;
-      will-change: transform;
+      background-color: #ffffff;
     }
 
-    .canva-container iframe {
+    .canva-stage iframe {
       position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      top: 0;
-      left: 0;
-      border: none;
-      padding: 0;
-      margin: 0;
+      border: 0;
+      display: block;
+      background-color: #ffffff;
     }
 
-    /* Keyframes Animasi Halus */
     @keyframes jalanTerus {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-100%); }
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
     }
 
-    /* Penyesuaian untuk Layar HP */
     @media (max-width: 600px) {
+      .marquee-container {
+        padding: 6px 0;
+      }
+
       .marquee-content {
-        font-size: 14px;
+        font-size: 12px;
         animation-duration: 24s;
       }
+
       .badge {
-        font-size: 11px;
+        font-size: 10px;
       }
     }
   </style>
@@ -107,18 +117,41 @@
 <body>
 
   <div class="wrapper-utama">
-    <!-- Bagian Running Text -->
     <div class="marquee-container">
       <div class="marquee-content">
-        <span class="badge">Info E-Rapor</span> Selamat datang di Portal E-Rapor. Batas akhir penginputan nilai oleh Bapak/Ibu Guru adalah tanggal 15 Desember 2026 pukul 23.59 WIB. Pastikan seluruh deskripsi capaian kompetensi sudah terisi sebelum melakukan cetak rapor.
+        <span class="badge">Info Erapor:</span>
+        <span id="teks-berjalan">Selamat datang di Portal E-Rapor</span>
       </div>
     </div>
 
-    <!-- Bagian Embed Canva -->
-    <div class="canva-container">
-      <iframe loading="lazy" src="https://www.canva.com/design/DAHdEWXRIgU/8kBqySBkpjNxVNIGsX7NGQ/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+    <div class="canva-stage">
+      <iframe
+        loading="lazy"
+        src="https://www.canva.com/design/DAHdEWXRIgU/8kBqySBkpjNxVNIGsX7NGQ/view?embed"
+        allowfullscreen="allowfullscreen"
+        allow="fullscreen">
+      </iframe>
     </div>
   </div>
+
+  <script>
+    fetch('teks.txt?v=' + Date.now())
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error('Gagal memuat teks.txt');
+        }
+        return response.text();
+      })
+      .then(function(data) {
+        var bersih = data.trim();
+        if (bersih.length > 0) {
+          document.getElementById('teks-berjalan').textContent = bersih;
+        }
+      })
+      .catch(function(err) {
+        console.warn('Menggunakan teks bawaan:', err);
+      });
+  </script>
 
 </body>
 </html>
