@@ -106,6 +106,63 @@
       transform: scale(var(--skala-embed));
     }
 
+    /* Popup sederhana saat dibuka dari HP */
+    .popup-hp-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .popup-hp-overlay.tampil {
+      display: flex;
+    }
+
+    .popup-hp-box {
+      width: 100%;
+      max-width: 360px;
+      background-color: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      border-top: 4px solid #1e3a8a;
+      padding: 18px 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      text-align: center;
+    }
+
+    .popup-hp-judul {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+
+    .popup-hp-pesan {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .popup-hp-tombol {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .popup-hp-tombol:hover {
+      background-color: #1d4ed8;
+    }
+
     @keyframes jalanTerus {
       0% {
         transform: translateX(0%);
@@ -151,11 +208,25 @@
     </div>
   </div>
 
+  <div id="popup-hp" class="popup-hp-overlay" role="dialog" aria-modal="true" aria-labelledby="judul-popup-hp">
+    <div class="popup-hp-box">
+      <div id="judul-popup-hp" class="popup-hp-judul">Gunakan Tampilan Desktop</div>
+      <p class="popup-hp-pesan">
+        Untuk tampilan yang lebih jelas dan optimal, silakan buka halaman ini lewat <strong>desktop</strong> atau aktifkan mode <strong>Situs Desktop</strong> di browser HP Anda.
+      </p>
+      <button id="tutup-popup-hp" class="popup-hp-tombol" type="button">Mengerti</button>
+    </div>
+  </div>
+
   <script>
     var baseEmbedSrc = 'https://www.canva.com/design/DAHdEWXRIgU/8kBqySBkpjNxVNIGsX7NGQ/view?embed';
 
+    function cekPerangkatHP() {
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 768;
+    }
+
     function terapkanViewportDesktopDiHP() {
-      var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 768;
+      var isMobile = cekPerangkatHP();
       var metaVp = document.getElementById('meta-viewport');
       if (!isMobile || !metaVp) return;
 
@@ -163,6 +234,14 @@
       var skalaAwal = Math.min(1, Number((window.screen.width / lebarDesktop).toFixed(2)) || 0.35);
       metaVp.setAttribute('content', 'width=' + lebarDesktop + ', initial-scale=' + skalaAwal);
       document.documentElement.classList.add('mode-desktop-hp');
+    }
+
+    function tampilkanPopupHP() {
+      if (!cekPerangkatHP()) return;
+      var popup = document.getElementById('popup-hp');
+      if (popup) {
+        popup.classList.add('tampil');
+      }
     }
 
     function buatTokenSegar() {
@@ -208,11 +287,25 @@
       muatFrameTerbaru();
     }
 
+    var tombolTutup = document.getElementById('tutup-popup-hp');
+    if (tombolTutup) {
+      tombolTutup.addEventListener('click', function() {
+        var popup = document.getElementById('popup-hp');
+        if (popup) {
+          popup.classList.remove('tampil');
+        }
+      });
+    }
+
     terapkanViewportDesktopDiHP();
-    document.addEventListener('DOMContentLoaded', sinkronkanDataBaru);
+    document.addEventListener('DOMContentLoaded', function() {
+      sinkronkanDataBaru();
+      tampilkanPopupHP();
+    });
     window.addEventListener('pageshow', function(event) {
       if (event.persisted) {
         sinkronkanDataBaru();
+        tampilkanPopupHP();
       }
     });
   </script>
